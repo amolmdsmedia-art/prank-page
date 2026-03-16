@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>System Terminal</title>
+<style>
+body{
+    background:black;
+    color:#00ff00;
+    font-family: monospace;
+    padding:20px;
+}
+
+#terminal{
+    white-space:pre-line;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Remote Terminal Connected...</h2>
+<div id="terminal"></div>
+
+<script>
+
+let lines = [
+"Connecting to secure server...",
+"Bypassing firewall...",
+"Access granted.",
+"Scanning system files...",
+"Downloading confidential data...",
+"Decrypting passwords...",
+"Uploading payload...",
+"Establishing root access...",
+"System takeover in progress...",
+"WARNING: Administrator detected...",
+
+];
+
+let i = 0;
+
+function typeLine(){
+    if(i < lines.length){
+        document.getElementById("terminal").innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 800);
+    }
+}
+
+typeLine();
+
+
+
+
+
+let count = 0;
+let total = 10000;
+
+let interval = setInterval(function(){
+
+    count += Math.floor(Math.random()*200)+50;
+
+    if(count >= total){
+        count = total;
+        clearInterval(interval);
+
+        document.getElementById("status").innerHTML =
+        "Hello Tejas!You won 17725 Rupees";
+    }
+
+    document.getElementById("counter").innerHTML =
+    count + " / " + total;
+
+    document.getElementById("progress").style.width =
+    (count/total*100) + "%";
+
+},120);
+
+</script>
+
+</body>
+</html>
